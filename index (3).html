@@ -97,4 +97,10 @@ var y=document.getElementById('year');
 if(y)y.textContent=new Date().getFullYear();
 </script>
 </body>
+</html><script>
+var q=document.getElementById('productSearch'),f=document.getElementById('categoryFilter'),c=[].slice.call(document.querySelectorAll('#productGrid .product'));
+function apply(){var t=(q.value||'').toLowerCase().trim(),k=f.value;c.forEach(function(x){var ok=(!t||x.innerText.toLowerCase().indexOf(t)>-1)&&(k==='all'||x.dataset.category===k);x.style.display=ok?'':'none';});}
+q.addEventListener('input',apply);q.addEventListener('search',apply);f.addEventListener('change',apply);
+</script>
+</body>
 </html>
